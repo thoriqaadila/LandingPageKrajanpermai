@@ -1,0 +1,370 @@
+/* ==========================================================================
+   STYLE.CSS - tampilan landing page Krajan Permai
+   Isi file ini:
+   1. Warna & pengaturan dasar     5. Fasilitas
+   2. Navbar                       6. Foto rumah + jendela pembesar
+   3. Hero                         7. Contact person
+   4. Tipe rumah                   8. Lokasi, footer, dan tampilan placeholder
+   Gaya untuk layar kecil (HP) ditulis lebih dulu; layar lebar ditambahkan
+   di dalam @media (min-width: ...).
+   ========================================================================== */
+
+/* ---------- 1. Warna & pengaturan dasar ---------- */
+:root {
+  --hijau: #0B3023;        /* hijau gelap: warna utama */
+  --hijau-tua: #071F18;    /* hijau paling gelap: footer, menu HP */
+  --hijau-muda: #285B43;   /* hijau sekunder: gradasi hero, garis fokus */
+  --krem: #EDE8DC;         /* latar utama dan teks di atas hijau */
+  --krem-tua: #E5DECF;     /* latar kotak foto kosong */
+  --putih: #F5F1E8;        /* latar bagian selang-seling, kartu */
+  --garis: #B99A62;        /* garis emas hangat */
+  --teks: #0B3023;
+  --teks-lembut: #285B43;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-judul: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --tinggi-nav: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--tinggi-nav); /* judul bagian tidak tertutup navbar */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-judul);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--teks);
+  background: var(--krem);
+}
+
+img { max-width: 100%; display: block; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+a { color: inherit; }
+
+/* Lebar isi halaman: ada jarak 1rem di kiri-kanan pada HP */
+.container { width: min(100% - 2rem, 1120px); margin-inline: auto; }
+
+/* Garis fokus saat memakai keyboard (hijau di latar terang, krem di latar gelap) */
+:focus-visible { outline: 3px solid var(--hijau-muda); outline-offset: 3px; }
+.nav :focus-visible, .hero :focus-visible,
+.bagian-hijau :focus-visible, .lightbox :focus-visible { outline-color: var(--krem); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 2. Navbar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--tinggi-nav);
+  background: var(--hijau);
+  color: var(--krem);
+}
+.nav-isi { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.logo svg { width: 26px; height: 26px; fill: currentColor; }
+
+.menu { display: flex; gap: 1.5rem; }
+.menu a {
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover { border-bottom-color: var(--krem); }
+
+.tombol-menu {
+  display: none; /* hanya tampil di HP */
+  padding: 0.25rem 0.6rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Tampilan HP dan tablet kecil: menu jadi daftar ke bawah */
+@media (max-width: 859px) {
+  .tombol-menu { display: block; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: var(--tinggi-nav);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem 1rem 1rem;
+    background: var(--hijau-tua);
+  }
+  .menu.buka { display: flex; }
+  .menu a {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(237, 232, 220, 0.18);
+  }
+}
+
+/* ---------- 3. Hero ---------- */
+.hero {
+  background:
+    /* lapisan hijau gelap di atas foto, supaya tulisan tetap terbaca */
+    linear-gradient(rgba(11, 48, 35, 0.65), rgba(11, 48, 35, 0.65)),
+    /* fotonya; ../ artinya "naik satu folder" dari assets/css ke assets */
+   url("../../gambar/Background.jpeg") center / cover no-repeat;
+  color: var(--krem);
+}
+.hero-isi { padding: 4rem 0 3rem; }
+.hero h1 {
+  font-size: clamp(2.75rem, 11vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em; 
+}
+.hero .js-nama-depan   { color: #ffffff; }
+.hero .js-nama-belakang { color: #FFD700; }
+
+.tagline { max-width: 30rem; margin: 1rem 0 2rem; font-size: 1.15rem; opacity: 0.92; }
+
+.deret-rumah {
+  height: 140px;
+  background: linear-gradient(to bottom, rgba(237, 232, 220, 0), var(--krem));
+}
+
+
+@media (min-width: 860px) {
+  .hero-isi { padding: 7rem 0 4.5rem; }
+}
+
+/* Tombol (dipakai di hero dan bagian Kontak) */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tombol svg { width: 20px; height: 20px; fill: currentColor; }
+.tombol-krem { background: var(--krem); color: var(--hijau); }
+.tombol-krem:hover { background: #F5F1E8; }
+
+/* ---------- Pola bagian halaman (dipakai semua bagian) ---------- */
+.bagian { padding: 3.5rem 0; }
+.bagian-putih { background: var(--putih); }
+.bagian-hijau { background: var(--hijau); color: var(--krem); }
+
+.judul-bagian { max-width: 40rem; margin-bottom: 2rem; }
+.judul-bagian h2 { font-size: clamp(1.85rem, 6vw, 2.5rem); font-weight: 800; color: var(--hijau); }
+.judul-bagian p { margin: 0.5rem 0 0; color: var(--teks-lembut); }
+.bagian-hijau .judul-bagian h2 { color: var(--krem); }
+.bagian-hijau .judul-bagian p { color: rgba(237, 232, 220, 0.85); }
+
+@media (min-width: 860px) {
+  .bagian { padding: 5rem 0; }
+}
+
+/* ---------- 4. Tipe rumah ---------- */
+.grid-tipe { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+.kartu-tipe {
+  flex: 1 1 280px;
+  max-width: 380px;
+  padding: 1.5rem;
+  background: var(--putih);
+  border: 2px solid var(--hijau);
+  border-radius: 12px;
+}
+.kartu-tipe h3 { font-size: 1.4rem; font-weight: 700; color: var(--hijau); }
+.harga { margin: 0.35rem 0 1.25rem; font-size: 1.5rem; font-weight: 800; color: var(--hijau); }
+
+.spek { margin: 0; }
+.spek div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--hijau);
+}
+.spek dt { color: var(--teks-lembut); white-space: nowrap; }
+.spek dd { min-width: 0; margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+/* ---------- 5. Fasilitas ---------- */
+.daftar-fasilitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item-fasilitas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 600;
+  border-bottom: 1px solid var(--garis);
+}
+.ikon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--krem);
+  background: var(--hijau);
+  border-radius: 50%;
+}
+.ikon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 6. Foto rumah ---------- */
+.galeri { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+@media (min-width: 700px) {
+  .galeri { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+}
+
+.foto-item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  background: var(--krem-tua);
+  border: 0;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+.foto-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Kotak penanda foto yang belum diisi */
+.foto-kosong {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  border: 2px dashed var(--garis);
+  cursor: default;
+}
+
+/* Jendela pembesar foto */
+.lightbox {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0;
+  overflow: visible;
+  color: var(--krem);
+  background: transparent;
+  border: 0;
+}
+.lightbox::backdrop { background: rgba(7, 31, 24, 0.9); }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 78vh;
+  margin: 0 auto;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+.lightbox p { margin: 0.75rem 0 0; text-align: center; }
+.lb-tutup {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--hijau);
+  background: var(--krem);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+body:has(.lightbox[open]) { overflow: hidden; } /* halaman di belakang tidak ikut bergulir */
+
+/* ---------- 7. Contact person ---------- */
+.kontak-nama { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.kontak-nomor { margin: 0.25rem 0 1.75rem; font-size: 1.15rem; opacity: 0.92; }
+
+/* ---------- 8. Lokasi ---------- */
+.peta {
+  height: 340px;
+  overflow: hidden;
+  background: var(--krem-tua);
+  border-radius: 12px;
+}
+.peta iframe { display: block; width: 100%; height: 100%; border: 0; }
+.peta-kosong {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  border: 2px dashed var(--garis);
+}
+@media (min-width: 860px) {
+  .peta { height: 440px; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+  color: rgba(237, 232, 220, 0.8);
+  background: var(--hijau-tua);
+}
+.footer p { margin: 0; }
+
+/* ---------- Penanda data yang belum diisi: "[ISI: ...]" ----------
+   Latar emas dengan teks hijau gelap, sesuai palet Krajan Permai. */
+.placeholder {
+  padding: 0.05em 0.4em;
+  color: var(--hijau);
+  background: var(--garis);
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Animasi muncul saat di-scroll ---------- */
+.muncul {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease var(--tunda, 0ms),
+              transform 0.6s ease var(--tunda, 0ms);
+}
+.muncul.tampil {
+  opacity: 1;
+  transform: none;
+}
+
+/* Orang yang mematikan animasi di perangkatnya: langsung tampil */
+@media (prefers-reduced-motion: reduce) {
+  .muncul { opacity: 1; transform: none; transition: none; }
+}
